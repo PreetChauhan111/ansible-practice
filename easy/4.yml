@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Install Require Pakcages
+      ansible.builtin.apt:
+        name: 
+          - git
+          - curl
+          - vim
+        state: present

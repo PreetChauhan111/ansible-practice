@@ -1,0 +1,7 @@
+---
+- hosts: all
+  become: false
+  tasks:
+    - name: Print hostname
+      ansible.builtin.debug:
+        msg: "{{ ansible_hostname }}"

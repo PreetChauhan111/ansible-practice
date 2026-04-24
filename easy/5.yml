@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Copy file from control node
+    ansible.builtin.copy:
+      src: demo.txt
+      dest: /home/ubuntu/demo.txt
+      owner: root
+      group: root
+      mode: "0644"

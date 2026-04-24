@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Create Directory
+    ansible.builtin.file:
+      state: directory
+      name: /opt/project
+      owner: root
+      group: root
+      mode: "0755"

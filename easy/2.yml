@@ -1,0 +1,8 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Create file with Content
+    ansible.builtin.copy:
+      dest: /tmp/test.txt
+      content: "Hello Ansible"

@@ -1,0 +1,8 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Create user
+    ansible.builtin.user:
+      name: devops
+      state: present

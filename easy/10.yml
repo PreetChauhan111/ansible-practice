@@ -1,0 +1,21 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Gather OS info
+    ansible.builtin.debug:
+      var: ansible_facts.os_family
+  - name: For Debian
+    ansible.builtin.apt:
+      name:
+        - apache2
+      state: absent
+    when: 
+      ansible_facts['os_family'] == "Debian"  
+  - name: For Redhat
+    ansible.builtin.yum:
+      name:
+        - httpd
+      state: absent
+    when: 
+      ansible_facts['os_family'] == "RedHat"    
