@@ -1,0 +1,30 @@
+---
+- name: firewall rules
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install nginx
+      package:
+        name: nginx
+        state: present
+
+    - name: start and enable service
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: firewall rules for debian
+      ansible.builtin.ufw:
+        state: enabled
+        rule: allow
+        port: 80
+        proto: tcp
+      when: ansible_facts['os_family'] == 'Debian'
+
+    - name: firewall rules for redhat
+      firewalld:
+        service: http
+        state: enabled
+        permanent: yes
+      when: ansible_facts['os_family'] == 'RedHat'

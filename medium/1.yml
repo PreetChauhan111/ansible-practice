@@ -1,0 +1,25 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Install Nginx
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+      update_cache: yes
+  - name: Ensure nginx is started and Enabled
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: yes
+  - name: Create index.html file
+    ansible.builtin.copy:
+      dest: /var/www/html/index.html
+      content: "Welcome to Ansible"
+    notify: restart nginx
+
+  handlers:
+  - name: restart nginx
+    ansible.builtin.service:
+      name: nginx
+      state: restarted

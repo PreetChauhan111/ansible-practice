@@ -1,0 +1,19 @@
+---
+- name: file
+  hosts: all
+  become: yes
+  tasks:
+    - name: create a file
+      file:
+        path: /tmp/config.txt
+        state: touch
+    - name: Add content to file
+      lineinfile:
+        line: "{{ item }}"
+        path: /tmp/config.txt
+      loop:
+        - "ENV={{ env }}"
+        - "DEBUG=false"
+
+  vars:
+    env: prod

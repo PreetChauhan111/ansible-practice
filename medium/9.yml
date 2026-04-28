@@ -1,0 +1,23 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure nginx is started and enabled
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Create files with content
+      ansible.builtin.copy:
+        dest: "/var/www/html/{{ item }}"
+        content: "{{ item }}"
+      loop:
+        - app1.html
+        - app2.html

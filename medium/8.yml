@@ -1,0 +1,26 @@
+---
+- name: Nginx Handler
+  hosts: all
+  become: true
+  tasks:
+  - name: Install Nginx
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+      update_cache: yes
+  - name: Ensure nginx is started and Enabled
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: yes
+  - name: Modify nginx.conf
+    ansible.builtin.copy:
+      src: nginx.conf
+      dest: /etc/nginx/nginx.conf
+    notify: reload nginx
+
+  handlers:
+  - name: reload nginx
+    ansible.builtin.service:
+      name: nginx
+      state: reloaded

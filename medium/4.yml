@@ -1,0 +1,18 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Install Require Pakcages
+    ansible.builtin.template:
+      src: index.j2
+      dest: /var/www/html/index.html
+    notify: restart nginx
+
+  handlers:
+  - name: restart nginx
+    ansible.builtin.service:
+      name: nginx
+      state: restarted
+
+  vars:
+    env: production

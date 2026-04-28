@@ -1,0 +1,13 @@
+---
+- name: Check Uptime
+  hosts: all
+  become: true
+  tasks:
+  - name: Uptime
+    ansible.builtin.command:
+      cmd: uptime
+    register: output
+
+  - name: Print Uptime
+    ansible.builtin.debug:
+      msg: "{{ output.stdout }}"

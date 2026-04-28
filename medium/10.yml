@@ -1,0 +1,10 @@
+---
+- name: Tagging
+  hosts: all
+  become: true
+  tasks:
+  - name: Tagged Install
+    ansible.builtin.apt:
+      name: nginx
+      state: present
+      update_cache: yes 

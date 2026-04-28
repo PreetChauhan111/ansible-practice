@@ -1,0 +1,17 @@
+---
+- hosts: all
+  become: true
+  tasks:
+  - name: Create Group
+    ansible.builtin.group:
+      name: developers
+      state: present
+
+  - name: Create User
+    ansible.builtin.user:
+      name: "{{ item }}"
+      groups: developers
+      state: present
+    loop:
+      - alice
+      - bob
